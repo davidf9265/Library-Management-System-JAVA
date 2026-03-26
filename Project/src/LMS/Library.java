@@ -37,13 +37,13 @@ public class Library {
     /*----Following Singleton Design Pattern (Lazy Instantiation)------------*/
     private static Library obj;
 
-    public static Library getInstance()
+    public static synchronized Library getInstance()
     {
-        if(obj==null)
+        if (obj == null)
         {
             obj = new Library();
         }
-        
+
         return obj;
     }
     /*---------------------------------------------------------------------*/
@@ -456,7 +456,7 @@ public class Library {
                 System.out.println("\nInvalid Input.");
             }
             
-            Clerk c = new Clerk(-1,n,address,phone,salary,-1);            
+            Clerk c = (Clerk) PersonFactory.createPerson('c', -1, n, address, phone, salary, -1);            
             addClerk(c);
             
             System.out.println("\nClerk with name " + n + " created successfully.");
@@ -477,7 +477,7 @@ public class Library {
                 System.out.println("\nInvalid Input.");
             }
             
-            Librarian l = new Librarian(-1,n,address,phone,salary,-1); 
+            Librarian l = (Librarian) PersonFactory.createPerson('l', -1, n, address, phone, salary, -1); 
             if(Librarian.addLibrarian(l))
             {
                 System.out.println("\nLibrarian with name " + n + " created successfully.");
@@ -489,7 +489,7 @@ public class Library {
         //If borrower is to be created
         else
         {
-            Borrower b = new Borrower(-1,n,address,phone);
+            Borrower b = (Borrower) PersonFactory.createPerson('b', -1, n, address, phone, 0, -1);
             addBorrower(b);            
             System.out.println("\nBorrower with name " + n + " created successfully.");
 
@@ -502,7 +502,7 @@ public class Library {
        
     public void createBook(String title, String subject, String author)
     {
-        Book b = new Book(-1,title,subject,author,false);
+        Book b = BookFactory.createBook(-1, title, subject, author, false);
         
         addBookinLibrary(b);
         
@@ -640,7 +640,7 @@ public class Library {
                         String subject=rs.getString("SUBJECT");
                         int id= rs.getInt("ID");
                         boolean issue=rs.getBoolean("IS_ISSUED");
-                        Book b = new Book(id,title,subject,author,issue);
+                        Book b = BookFactory.createBook(id, title, subject, author, issue);
                         addBookinLibrary(b);
                         
                         if (maxID < id)
@@ -672,7 +672,7 @@ public class Library {
                     int phn=rs.getInt("PHONE_NO");
                     double sal=rs.getDouble("SALARY");
                     int desk=rs.getInt("DESK_NO");
-                    Clerk c = new Clerk(id,cname,adrs,phn,sal,desk);
+                    Clerk c = (Clerk) PersonFactory.createPerson('c', id, cname, adrs, phn, sal, desk);
                     
                     addClerk(c);
                 }
@@ -698,7 +698,7 @@ public class Library {
                     int phn=rs.getInt("PHONE_NO");
                     double sal=rs.getDouble("SALARY");
                     int off=rs.getInt("OFFICE_NO");
-                    Librarian l= new Librarian(id,lname,adrs,phn,sal,off);
+                    Librarian l = (Librarian) PersonFactory.createPerson('l', id, lname, adrs, phn, sal, off);
 
                     Librarian.addLibrarian(l);
                     
@@ -725,7 +725,7 @@ public class Library {
                         String adrs=rs.getString("ADDRESS"); 
                         int phn=rs.getInt("PHONE_NO"); 
                         
-                        Borrower b= new Borrower(id,name,adrs,phn);
+                        Borrower b = (Borrower) PersonFactory.createPerson('b', id, name, adrs, phn, 0, -1);
                         addBorrower(b);
                                                 
                 }while(rs.next());
