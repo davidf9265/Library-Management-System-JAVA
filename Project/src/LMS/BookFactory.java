@@ -7,6 +7,12 @@ package LMS;
 public class BookFactory {
     
     public static Book createBook(int id, String title, String subject, String author, boolean issued) {
-        return new Book(id, title, subject, author, issued);
+        return new BookBuilder()
+                .setId(id)
+                .setTitle(title)
+                .setSubject(subject)
+                .setAuthor(author)
+                .setIsIssued(issued)
+                .build();
     }
 }

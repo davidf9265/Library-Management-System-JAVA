@@ -5,7 +5,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.Scanner;
 
-public class Loan 
+public class Loan implements Cloneable
 {
     private Borrower borrower;      
     private Book book;
@@ -28,6 +28,11 @@ public class Loan
         dateReturned = rDate;
         
         finePaid = fPaid;
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
     }
     
     /*----- Getter FUNCs.------------*/
